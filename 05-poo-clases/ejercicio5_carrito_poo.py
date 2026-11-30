@@ -35,3 +35,32 @@ class Carrito:
     def esta_vacio(self):
         return len(self.productos) == 0
 
+    def producto_mas_caro(self):
+        mas_caro = None
+        for p in self.productos.values():
+            if mas_caro is None or p.precio > mas_caro.precio:
+                mas_caro = p
+                
+        return mas_caro 
+
+carrito = Carrito()
+
+while True:
+    nombre = input("Ingrese producto y 'fin' para terminar: ")
+    if nombre == 'fin':
+        break
+    elif nombre in Carrito():
+        print("Producto ya registrado")
+        continue
+
+    while True:
+        try:
+            precio = float(input("Ingrese precio: "))
+            if precio <= 0:
+                print("Precio invalido")
+                continue
+            break
+        except ValueError:
+            print("No es un dato valido, debe ser un numero, Ejmplo: 25.6")
+
+    producto = Producto(nombre, precio)
