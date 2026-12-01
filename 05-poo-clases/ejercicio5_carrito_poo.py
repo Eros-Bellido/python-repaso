@@ -49,7 +49,7 @@ while True:
     nombre = input("Ingrese producto y 'fin' para terminar: ")
     if nombre == 'fin':
         break
-    elif nombre in Carrito():
+    elif nombre in carrito.productos:
         print("Producto ya registrado")
         continue
 
@@ -61,6 +61,22 @@ while True:
                 continue
             break
         except ValueError:
-            print("No es un dato valido, debe ser un numero, Ejmplo: 25.6")
+            print("No es un dato valido, debe ser un numero, Ejemplo: 25.6")
 
     producto = Producto(nombre, precio)
+    carrito.agregar(producto)
+
+if carrito.esta_vacio():
+    print("Carrito vacío")
+
+else:
+    for p in carrito.productos.values():
+        print(p)
+    
+    print(f"Hay {len(carrito.productos)} productos en el carrito")
+
+    print(f"Producto más caro: {carrito.producto_mas_caro()}")
+
+    print(f"Subtotal: S/ {carrito.subtotal():.2f}")
+    print(f"Descuento: S/ {carrito.descuento():.2f}")
+    print(f"Total: S/ {carrito.total():.2f}")
