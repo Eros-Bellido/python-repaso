@@ -1,3 +1,6 @@
+from abc import ABC, abstractmethod
+
+
 class Producto:
     def __init__(self, nombre, precio):
         self.nombre = nombre
@@ -64,6 +67,43 @@ class Carrito:
     def envio(self):
         return sum(p.costo_envio() for p in self.productos.values())
 
+
+class MetodoPago(ABC):
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+    @abstractmethod
+    def comision(self, monto):
+        pass
+
+    def total_a_pagar(self, monto):
+        return monto + self.comision(monto)
+
+
+class Tarjeta(MetodoPago):
+    def __init__(self):
+        super().__init__("Tarjeta")
+
+    def comision(self, monto):
+        return monto * 0.03
+
+
+class Yape(MetodoPago):
+    def __init__(self):
+        super().__init__("Yape")
+
+    def comision(self, monto):
+        return 0
+
+
+class Efectivo(MetodoPago):
+    def __init__(self):
+        super().__init__("Efectivo")
+
+    def comision(self, monto):
+        return 0
+
+
 carrito = Carrito()
 carrito.agregar(ProductoFisico("Zapatillas", 150.00, 1.5))
 carrito.agregar(ProductoDigital("Curso Python", 49.90))
@@ -74,3 +114,8 @@ print(f"Subtotal: S/ {carrito.subtotal():.2f}")
 print(f"Descuento: S/ {carrito.descuento():.2f}")
 print(f"Envío: S/ {carrito.envio():.2f}")
 print(f"Total: S/ {carrito.total():.2f}")
+
+metodos = [Tarjeta(), Yape(), Efectivo()]
+for metodo in metodos:
+    print(f"{metodo.nombre}: S/ {metodo.total_a_pagar(carrito.total()):.2f}")
+
