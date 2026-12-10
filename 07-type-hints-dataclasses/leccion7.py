@@ -101,10 +101,29 @@ zapatillas = ProductoFisico("Zapatillas", 150.00, stock=5, peso_kg=1.5)
 print(zapatillas)                    # ProductoFisico(nombre='Zapatillas', ... peso_kg=1.5)
 print(zapatillas.costo_envio())      # 8.0
 # No hace falta super().__init__: dataclass arma el __init__ con todos los campos.
-# Llamar con nombre=valor (stock=5) se llama "argumento por nombre": más claro.
 
 
-# --- 5. ¿POR QUÉ IMPORTA PARA FASTAPI? -------------------------
+# --- 5. ARGUMENTOS POR POSICIÓN vs POR NOMBRE ------------------
+# POR POSICIÓN: Python asigna los valores en el ORDEN de los atributos.
+mochila1 = ProductoFisico("Mochila", 80.00, 3, 0.8)
+#                          nombre   precio  stock peso_kg
+# Problema: al leer "3, 0.8" no sabes cuál es el stock y cuál el peso.
+# Si te equivocas de orden, Python NO avisa: guarda los datos cruzados.
+
+# POR NOMBRE (nombre=valor): dices a qué atributo va cada valor.
+mochila2 = ProductoFisico("Mochila", 80.00, stock=3, peso_kg=0.8)
+mochila3 = ProductoFisico("Mochila", 80.00, peso_kg=0.8, stock=3)  # el orden no importa
+mochila4 = ProductoFisico("Mochila", 80.00, peso_kg=0.8)           # stock usa su default (0)
+print(mochila4.stock)                # 0
+
+# Regla al mezclar: primero los de posición, después los de nombre.
+#   ProductoFisico("Mochila", 80.00, stock=3)          -> bien
+#   ProductoFisico(nombre="Mochila", 80.00)            -> SyntaxError
+# Ya lo usaste antes: enumerate(precios, start=1), json.dump(..., indent=4)
+# Úsalo cuando haya varios datos que se puedan confundir.
+
+
+# --- 6. ¿POR QUÉ IMPORTA PARA FASTAPI? -------------------------
 # En FastAPI definirás tus datos casi igual (con Pydantic):
 #   class Producto(BaseModel):
 #       nombre: str
