@@ -156,7 +156,32 @@ def agregar_producto(carrito: Carrito) -> None:
 
     print("Producto agregado")
 
-    
+
+def pagar(carrito: Carrito) -> None:
+    if carrito.esta_vacio():
+        print("\nNo hay nada que pagar")
+        return
+
+    print(f"Total: S/ {carrito.total():.2f}")
+
+    metodos: list[MetodoPago] = [Tarjeta(), Yape(), Efectivo()]
+    for i, metodo in enumerate(metodos, start=1):
+        print(f"{i}. {metodo.nombre} - S/ {metodo.total_a_pagar(carrito.total()):.2f}")
+
+    while True:
+        try:
+            opcion = int(input("Ingrese opcion: "))
+            if 1 <= opcion <= len(metodos):
+                elegida = metodos[opcion - 1]
+                monto = elegida.total_a_pagar(carrito.total())
+                print(f"Pagaste S/ {monto:.2f} con {elegida.nombre}. ¡Gracias por su compra!")
+                break
+            print(f"Ingrese un numero entre 1 y {len(metodos)}")
+        except ValueError:
+            print("Dato invalido, ingrese un numero")
+    carrito.productos.clear()
+
+
 carrito = Carrito()
 
 
@@ -173,7 +198,7 @@ while True:
     elif opcion == "2":
         mostrar_carrito(carrito)
     elif opcion == "3":
-        print("Pago")
+        pagar(carrito)
     elif opcion == "4":
         print("SALIR")
         break
