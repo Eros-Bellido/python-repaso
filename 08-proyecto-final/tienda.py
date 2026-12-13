@@ -122,6 +122,41 @@ def mostrar_carrito(carrito: Carrito) -> None:
     print(f"Total: S/ {carrito.total():.2f}")
 
 
+def pedir_numero(mensaje: str) -> float:
+    while True:
+        try:
+            numero = float(input(mensaje))
+            if numero > 0:
+                return numero
+            else:
+                print("Debe ser mayor a 0")
+                continue
+        except ValueError:
+            print("Dato invalido")
+
+
+def agregar_producto(carrito: Carrito) -> None:
+    while True:
+        tipo = input("Ingrese Tipo 'f' (fisico) o 'd' (Digital): ").strip().lower()
+        if tipo == "f" or tipo == "d":
+            break
+        print("Tipo no valido")
+
+    nombre = input("Ingrese nombre del Producto: ").strip()
+    if nombre in carrito.productos:
+        print("Producto ya registrado")
+        return 
+
+    precio = pedir_numero("Ingrese precio: ")
+    if tipo == "f":
+        peso = pedir_numero("Ingrese peso: ")
+        carrito.agregar(ProductoFisico(nombre, precio, peso))
+    else:
+        carrito.agregar(ProductoDigital(nombre, precio))
+
+    print("Producto agregado")
+
+    
 carrito = Carrito()
 
 
@@ -134,7 +169,7 @@ while True:
     opcion = input("Opcion: ").strip()
 
     if opcion == "1":
-        print("Agregar")
+        agregar_producto(carrito)
     elif opcion == "2":
         mostrar_carrito(carrito)
     elif opcion == "3":
