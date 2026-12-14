@@ -1,7 +1,6 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field, asdict
 import json
-import os
 
 
 @dataclass
@@ -182,7 +181,36 @@ def pagar(carrito: Carrito) -> None:
     carrito.productos.clear()
 
 
-carrito = Carrito()
+def crear_producto(dato: dict) -> Producto:
+    if dato["tipo"] == "fisico":
+        return ProductoFisico(dato["nombre"], dato["precio"], dato["peso_kg"])
+    return ProductoDigital(dato["nombre"], dato["precio"])
+
+
+def guardar_carrito(carrito: Carrito) -> None:
+    lista = []
+    for p in carrito.productos.values():
+        d = asdict(p)
+        d["tipo"] = "fisico" if isinstance(p, ProductoFisico) else "digital"
+        lista.append(d)
+
+    with open("carrito.json", "w", encoding="utf-8") as archivo:
+        json.dump(lista, archivo, indent=4, ensure_ascii=False)
+
+
+def cargar_carrito() -> Carrito:
+    carrito = Carrito()
+    try:
+        with open("carrito.json", "r", encoding="utf-8") as archivo:
+            for d in json.load(archivo):
+                carrito.agregar(crear_producto(d))
+        print(f"\nCarrito recuperado con {len(carrito.productos)} productos.")
+    except FileNotFoundError:
+        pass
+    return carrito
+
+
+carrito = cargar_carrito()
 
 
 while True:
@@ -201,6 +229,7 @@ while True:
         pagar(carrito)
     elif opcion == "4":
         print("SALIR")
+        guardar_carrito(carrito)
         break
     else:
         print("Opcion invalida")
