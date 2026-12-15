@@ -204,7 +204,8 @@ def cargar_carrito() -> Carrito:
         with open("carrito.json", "r", encoding="utf-8") as archivo:
             for d in json.load(archivo):
                 carrito.agregar(crear_producto(d))
-        print(f"\nCarrito recuperado con {len(carrito.productos)} productos.")
+        if not carrito.esta_vacio():
+            print(f"\nCarrito recuperado con {len(carrito.productos)} productos.")
     except FileNotFoundError:
         pass
     return carrito
