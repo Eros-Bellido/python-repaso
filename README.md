@@ -1,8 +1,8 @@
 # Python Repaso
 
-Repaso de los fundamentos de Python, desde lo básico hasta la Programación Orientada a Objetos, como base para el desarrollo backend con **FastAPI** y aplicaciones con **IA (LangChain / LangGraph)**.
+Repaso de los fundamentos de Python, desde lo básico hasta la Programación Orientada a Objetos, y de **SQL con PostgreSQL**, como base para el desarrollo backend con **FastAPI** y aplicaciones con **IA (LangChain / LangGraph)**.
 
-Cada carpeta tiene una lección con ejemplos comentados y ejecutables (`leccionN.py`) y un ejercicio práctico. Los ejercicios construyen paso a paso un **carrito de compras** que evoluciona hasta convertirse en una tienda completa en consola.
+Cada carpeta tiene una lección con ejemplos comentados y ejecutables (`leccionN.py` o `leccionN.sql`) y un ejercicio práctico. Los ejercicios construyen paso a paso un **carrito de compras** que evoluciona hasta convertirse en una tienda completa en consola.
 
 ---
 
@@ -18,6 +18,7 @@ Cada carpeta tiene una lección con ejemplos comentados y ejecutables (`leccionN
 | 6 | `06-herencia-abstractas` | Herencia, `super()`, polimorfismo, clases abstractas (`ABC`) | Tienda con tipos de producto y métodos de pago |
 | 7 | `07-type-hints-dataclasses` | Type hints, `@dataclass`, `field`, argumentos por nombre | Tienda con dataclasses |
 | 8 | `08-proyecto-final` | Guardar y cargar objetos en JSON, limpieza de input, menú en consola | **Tienda completa** |
+| 9 | `09-sql-postgresql` | Tablas, claves primarias y foráneas, `INSERT`, `SELECT`, `WHERE`, `UPDATE`, `JOIN`, `LEFT JOIN`, `GROUP BY` | Consultas sobre la base de datos de una tienda |
 
 ---
 
@@ -53,18 +54,24 @@ cd python-repaso/08-proyecto-final
 python tienda.py
 ```
 
-Cualquier lección o ejercicio se ejecuta igual, desde su carpeta:
+Cualquier lección o ejercicio de Python se ejecuta igual, desde su carpeta:
 
 ```bash
 cd 05-poo-clases
 python leccion5.py
 ```
 
+Para la parte de SQL (requiere PostgreSQL):
+1. Crear una base de datos llamada `tienda`.
+2. Ejecutar `09-sql-postgresql/leccion9.sql` (crea las tablas e inserta los datos de ejemplo).
+3. Ejecutar las consultas de `09-sql-postgresql/ejercicio9.sql`.
+
 ---
 
 ## Tecnologías
 
 - Python 3 (librería estándar: `dataclasses`, `abc`, `json`)
+- PostgreSQL y pgAdmin 4
 - Git y GitHub
 
 ---
@@ -73,4 +80,4 @@ python leccion5.py
 
 **Eros Bellido Mera**
 Ingeniería de Sistemas — Universidad de Lima
-[LinkedIn](https://www.linkedin.com/in/erosbellido/) · [GitHub](https://github.com/Eros-Bellido) 
+[LinkedIn](https://www.linkedin.com/in/erosbellido/) · [GitHub](https://github.com/Eros-Bellido)
